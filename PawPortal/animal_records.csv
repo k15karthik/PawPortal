@@ -1,0 +1,8 @@
+AnimalID,Name,Species,Sex,Age,Weight(kg),Habitat,Diet,MedicalHistory,CurrentMedications,VaccinationDate,LastHealthCheck,Veterinarian,Condition,NextCheckup,Notes
+1,Leo,Lion,M,8,190,Savannah Exhibit,Carnivore,"Dental cleaning 2024",None,2025-01-14,2025-10-20,Dr. Jane Morris,Healthy,2026-04-01,"Excellent condition"
+2,Ellie,Elephant,F,24,2700,Jungle Yard,Herbivore,"Minor tusk injury 2023","Antibiotics",2025-03-02,2025-09-25,Dr. John Patel,Recovering,2025-12-15,"Appetite improving"
+3,Kiki,Kangaroo,F,6,85,Outback Habitat,Herbivore,"Broken leg 2022","Calcium supplements",2024-12-18,2025-10-10,Dr. Sarah Lee,Good,2026-01-12,"Mobility restored"
+4,Benny,Baboon,M,12,45,Cliff Habitat,Omnivore,"Stress treatment 2024",None,2024-07-25,2025-10-28,Dr. Alan Chen,Stable,2026-02-20,"Very social"
+5,Rina,Rhino,F,15,2200,Grasslands,Herbivore,"Eye infection 2024","Eye drops",2025-02-20,2025-10-15,Dr. Jane Morris,Healthy,2026-03-10,"Calm and well-fed"
+6,Tara,Tiger,F,9,140,Forest Habitat,Carnivore,"Surgery recovery 2025","Painkillers",2025-03-30,2025-09-18,Dr. John Patel,Recovering,2026-01-20,"Healing well"
+7,Milo,Meerkat,M,4,1.2,Desert Dome,Omnivore,None,None,2025-06-01,2025-10-25,Dr. Sarah Lee,Healthy,2026-02-01,"Energetic and alert"

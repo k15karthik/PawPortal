@@ -1,0 +1,95 @@
+#:import MDFillRoundFlatButton kivymd.uix.button.MDFillRoundFlatButton
+#:import MDTextField kivymd.uix.textfield.MDTextField
+#:import MDSpinner kivymd.uix.spinner.MDSpinner
+
+
+# Root with the screen names
+RootManager:
+    LoginScreen:
+        name: "login"
+    DashboardScreen:
+        name: "dashboard"
+    # !!!!!!!!!!!!!!! TODO !!!!!!!!!!!!!!!!
+    # add the other screens here
+
+<LoginScreen>:
+
+    canvas.before:
+        Color:
+            rgba: 0.9, 0.95, 1, 1  # Light blue background
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        # -------------------- Header (logo + title) --------------------
+        AnchorLayout:
+            anchor_y: "top"
+            size_hint_y: None
+            height: dp(180)
+
+            MDBoxLayout:
+                orientation: "horizontal"      # side by side
+                spacing: dp(10)
+                padding: dp(12), dp(8)
+                size_hint: None, None
+                height: dp(140)
+                width: dp(420)
+                pos_hint: {"center_x": 0.5}
+
+                # Logo (left)
+                Image:
+                    source: "assets/pawportal_logo.png"
+                    allow_stretch: True
+                    keep_ratio: True
+                    size_hint: None, None
+                    size: dp(100), dp(100)
+                    mipmap: True
+
+                # Title (right)
+                Label:
+                    text: "PawPortal"
+                    font_name: "assets/BebasNeue-Regular.ttf"
+                    font_size: "56sp"
+                    color: 0, 0, 0, 1
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    size_hint_y: None
+                    height: self.texture_size[1] + dp(12)
+
+        # -------------------- Login Form --------------------
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(24)
+            spacing: dp(18)
+
+            MDTextField:
+                id: username
+                text: ""
+                hint_text: "Username"
+                helper_text: "use 'admin' for the demo"
+                helper_text_mode: "on_focus"
+                on_text: login_btn.disabled = not (self.text and password.text)
+                on_text_validate: password.focus = True 
+
+            MDTextField:
+                id: password
+                text: ""
+                hint_text: "Password"
+                helper_text: "use 'admin' for the demo"
+                helper_text_mode: "on_focus"
+                password: True
+                on_text: login_btn.disabled = not (username.text and self.text)
+                on_text_validate: login_btn.dispatch("on_release")
+
+            MDFillRoundFlatButton:
+                id: login_btn
+                text: "Login"
+                pos_hint: {"center_x": 0.5}
+                size_hint_x: None
+                width: dp(180)
+                disabled: True
+                on_release: root.try_login(username.text, password.text)
